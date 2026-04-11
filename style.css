@@ -10,73 +10,66 @@ body {
     height: 100vh;
     overflow: hidden;
     font-family: 'Segoe UI', 'Impact', sans-serif;
-    background-color: #0a0a0a;
 }
 
 .cover {
     position: relative;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at 20% 30%, #1a1a2e, #03030f);
-    display: flex;
-    align-items: center;
-    justify-content: center;
     overflow: hidden;
 }
 
+/* ===== ТВОЯ ОБЛОЖКА НА ВЕСЬ ЭКРАН ===== */
+.cover-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('series/images/obloga.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+
+/* ===== ЗАТЕМНЕНИЕ ДЛЯ ЧИТАЕМОСТИ ===== */
+.cover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+/* ===== НЕОНОВАЯ СЕТКА (поверх обложки) ===== */
 .cyber-grid {
     position: absolute;
     width: 100%;
     height: 100%;
-    background-image: linear-gradient(rgba(255, 50, 80, 0.08) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(255, 50, 80, 0.08) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(255, 50, 80, 0.1) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255, 50, 80, 0.1) 1px, transparent 1px);
     background-size: 40px 40px;
     animation: gridPulse 4s ease-in-out infinite alternate;
     pointer-events: none;
+    z-index: 2;
 }
 
 @keyframes gridPulse {
-    0% { opacity: 0.3; background-size: 42px 42px; }
-    100% { opacity: 0.9; background-size: 38px 38px; }
+    0% { opacity: 0.2; background-size: 42px 42px; }
+    100% { opacity: 0.6; background-size: 38px 38px; }
 }
 
-.skyline {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 40%;
-    clip-path: polygon(0% 100%, 0% 60%, 5% 55%, 8% 70%, 12% 50%, 18% 65%, 22% 45%, 28% 70%, 33% 52%, 38% 68%, 44% 48%, 49% 72%, 55% 50%, 61% 67%, 67% 47%, 73% 66%, 80% 51%, 86% 69%, 92% 49%, 96% 62%, 100% 55%, 100% 100%);
-    background: #000000aa;
-    backdrop-filter: blur(2px);
-    z-index: 1;
-}
-
-.gangster-shadow {
-    position: absolute;
-    bottom: 8%;
-    right: 8%;
-    width: 280px;
-    height: 420px;
-    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500"><path fill="%23000000" opacity="0.85" d="M120,420 L180,420 L185,380 L200,370 L210,340 L195,310 L210,280 L205,250 L215,220 L195,190 L180,160 L170,130 L150,100 L130,130 L120,160 L105,190 L85,220 L95,250 L90,280 L105,310 L90,340 L100,370 L115,380 Z M140,350 L160,350 L158,390 L142,390 Z M145,300 L155,300 L153,340 L147,340 Z M135,240 L165,240 L162,280 L138,280 Z M115,200 L185,200 L180,230 L120,230 Z"/><circle cx="150" cy="95" r="28" fill="black"/><path d="M135 90 L165 90 L160 100 L140 100 Z" fill="%23441122"/></svg>') center/contain no-repeat;
-    filter: drop-shadow(0 0 20px rgba(255, 0, 60, 0.5)) blur(1px);
-    pointer-events: none;
-    z-index: 2;
-    animation: floatShadow 5s infinite alternate;
-}
-
-@keyframes floatShadow {
-    0% { transform: translateY(0px) rotate(0deg); }
-    100% { transform: translateY(-12px) rotate(1deg); }
-}
-
+/* ===== ЭФФЕКТ ДОЖДЯ ===== */
 .rain {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: repeating-linear-gradient(transparent, transparent 3px, rgba(100, 150, 200, 0.08) 4px);
+    background: repeating-linear-gradient(transparent, transparent 3px, rgba(100, 150, 200, 0.05) 4px);
     pointer-events: none;
     z-index: 2;
     animation: rainFall 0.6s linear infinite;
@@ -87,42 +80,180 @@ body {
     100% { background-position: 0 20px; }
 }
 
+/* ===== ЗАГОЛОВОК - УНИКАЛЬНЫЙ ДИЗАЙН ===== */
 .title-block {
     position: relative;
     z-index: 10;
     text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
-.main-title {
-    font-size: clamp(3rem, 15vw, 7rem);
+/* 3D многослойный текст */
+.title-3d {
+    position: relative;
+    font-family: 'Impact', 'Arial Black', 'Bebas Neue', 'Anton', sans-serif;
+    font-size: clamp(2.5rem, 10vw, 5.5rem);
     font-weight: 900;
-    letter-spacing: 0.1em;
     text-transform: uppercase;
-    font-family: 'Impact', 'Arial Black', sans-serif;
-    color: #ff3366;
-    text-shadow: 2px 2px 0 #5a001a, 5px 5px 0 #000000aa;
-    animation: textStrokePulse 2s infinite alternate;
+    letter-spacing: 0.15em;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.05em;
 }
 
-@keyframes textStrokePulse {
-    0% { text-shadow: 2px 2px 0 #5a001a, 5px 5px 0 #000; }
-    100% { text-shadow: 4px 4px 0 #ff0022, 8px 8px 0 #000; }
+.title-char {
+    position: relative;
+    display: inline-block;
+    cursor: default;
+    transition: all 0.3s ease;
+    color: #ff3366;
+    text-shadow: 
+        0 1px 0 #cc2244,
+        0 2px 0 #aa1133,
+        0 3px 0 #880022,
+        0 4px 0 #660011,
+        0 5px 0 #440000,
+        0 6px 10px rgba(0,0,0,0.6),
+        0 0 15px rgba(255,51,102,0.5);
+}
+
+/* Анимация при наведении на буквы */
+.title-char:hover {
+    transform: translateY(-5px);
+    color: #ffaa44;
+    text-shadow: 
+        0 1px 0 #cc8844,
+        0 2px 0 #aa6622,
+        0 3px 0 #884400,
+        0 4px 0 #662200,
+        0 5px 0 #441100,
+        0 0 20px #ffaa44,
+        0 0 30px #ff3366;
+}
+
+/* Глитч-эффект для некоторых букв */
+.title-char:nth-child(2):before,
+.title-char:nth-child(5):before,
+.title-char:nth-child(8):before {
+    content: attr(data-char);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: #00ffcc;
+    z-index: -1;
+    animation: glitch 0.3s infinite;
+}
+
+.title-char:nth-child(3):after,
+.title-char:nth-child(6):after,
+.title-char:nth-child(9):after {
+    content: attr(data-char);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: #ff00cc;
+    z-index: -2;
+    animation: glitch2 0.4s infinite reverse;
+}
+
+@keyframes glitch {
+    0%, 100% { transform: translate(0, 0); opacity: 0.7; }
+    20% { transform: translate(-2px, 1px); }
+    40% { transform: translate(2px, -1px); }
+    60% { transform: translate(-1px, 2px); }
+    80% { transform: translate(1px, -2px); }
+}
+
+@keyframes glitch2 {
+    0%, 100% { transform: translate(0, 0); opacity: 0.7; }
+    25% { transform: translate(2px, -1px); }
+    50% { transform: translate(-2px, 1px); }
+    75% { transform: translate(1px, 2px); }
+}
+
+/* Подзаголовок на английском */
+.title-sub {
+    font-family: 'Courier New', monospace;
+    font-size: clamp(0.7rem, 3vw, 1rem);
+    letter-spacing: 0.3em;
+    color: #ffdd99;
+    text-transform: uppercase;
+    margin-top: 15px;
+    opacity: 0.8;
+    position: relative;
+    display: inline-block;
+    padding: 0 20px;
+}
+
+.title-sub:before,
+.title-sub:after {
+    content: "✦";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ff3366;
+    font-size: 0.8rem;
+}
+
+.title-sub:before {
+    left: -15px;
+}
+
+.title-sub:after {
+    right: -15px;
+}
+
+/* Анимация появления букв при загрузке */
+.title-char {
+    animation: fadeInUp 0.5s ease forwards;
+    opacity: 0;
+}
+
+.title-char:nth-child(1) { animation-delay: 0.05s; }
+.title-char:nth-child(2) { animation-delay: 0.10s; }
+.title-char:nth-child(3) { animation-delay: 0.15s; }
+.title-char:nth-child(4) { animation-delay: 0.20s; }
+.title-char:nth-child(5) { animation-delay: 0.25s; }
+.title-char:nth-child(6) { animation-delay: 0.30s; }
+.title-char:nth-child(7) { animation-delay: 0.35s; }
+.title-char:nth-child(8) { animation-delay: 0.40s; }
+.title-char:nth-child(9) { animation-delay: 0.45s; }
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .sub {
-    font-size: clamp(0.9rem, 5vw, 1.8rem);
+    font-size: clamp(0.7rem, 3.5vw, 1rem);
     letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: #dddddd;
-    background: rgba(0,0,0,0.6);
+    color: #ffdd99;
+    background: rgba(0,0,0,0.5);
     display: inline-block;
-    padding: 0.3rem 1.5rem;
-    backdrop-filter: blur(10px);
-    border-left: 3px solid #ff3366;
-    border-right: 3px solid #ff3366;
+    padding: 0.4rem 1.8rem;
+    backdrop-filter: blur(5px);
+    border-left: 2px solid #ff3366;
+    border-right: 2px solid #ff3366;
     margin-top: 1rem;
+    font-weight: bold;
+    font-family: monospace;
+    text-shadow: 0 0 5px rgba(0,0,0,0.5);
 }
 
+/* ===== КНОПКА НАЧАТЬ ===== */
 .start-btn {
     position: relative;
     margin-top: 70px;
@@ -192,6 +323,24 @@ body {
     white-space: nowrap;
 }
 
+.btn-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    height: 120px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgba(255,51,102,0.2);
+    animation: pulseRing 2s ease-out infinite;
+    pointer-events: none;
+}
+
+@keyframes pulseRing {
+    0% { width: 100px; height: 100px; opacity: 0.5; }
+    100% { width: 160px; height: 160px; opacity: 0; }
+}
+
 .start-btn:hover .cylinder {
     animation-play-state: running;
     border-color: #ffaa66;
@@ -208,6 +357,7 @@ body {
     100% { transform: rotate(360deg); }
 }
 
+/* ===== КНОПКА СПИСКА СЕРИЙ ===== */
 .episodes-btn {
     position: relative;
     margin-top: 30px;
@@ -218,6 +368,7 @@ body {
     border-radius: 40px;
     padding: 12px 30px;
     transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
 }
 
 .episodes-btn:hover {
@@ -238,12 +389,13 @@ body {
     color: white;
 }
 
+/* ===== КНОПКА НАСТРОЕК ===== */
 .settings-btn {
     position: fixed;
     top: 20px;
     right: 20px;
-    width: 45px;
-    height: 45px;
+    width: 50px;
+    height: 50px;
     background: rgba(0, 0, 0, 0.6);
     border: 1px solid rgba(255, 170, 68, 0.6);
     border-radius: 50%;
@@ -264,9 +416,10 @@ body {
 }
 
 .settings-icon {
-    font-size: 1.3rem;
+    font-size: 1.5rem;
 }
 
+/* ===== ПАНЕЛЬ НАСТРОЕК ===== */
 .settings-panel {
     position: fixed;
     top: 50%;
@@ -432,6 +585,7 @@ input[type="range"]::-webkit-slider-thumb {
     min-width: 35px;
 }
 
+/* ===== ПАНЕЛЬ СПИСКА СЕРИЙ ===== */
 .episodes-panel {
     position: fixed;
     top: 0;
@@ -476,11 +630,13 @@ input[type="range"]::-webkit-slider-thumb {
     height: 40px;
     border-radius: 50%;
     cursor: pointer;
+    transition: all 0.2s;
 }
 
 .close-episodes:hover {
     background: #ff3366;
     color: black;
+    transform: scale(1.05);
 }
 
 .episodes-list {
@@ -549,11 +705,13 @@ input[type="range"]::-webkit-slider-thumb {
     color: #ff6688;
 }
 
+/* Адаптация для телефонов */
 @media (max-width: 700px) {
-    .gangster-shadow { width: 180px; height: 270px; opacity: 0.7; }
     .cylinder { width: 75px; height: 75px; }
     .episodes-btn { padding: 8px 20px; }
     .episodes-btn-text { font-size: 0.9rem; }
     .episodes-list { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
     .series-number { font-size: 1.3rem; }
+    .settings-btn { width: 40px; height: 40px; top: 15px; right: 15px; }
+    .settings-icon { font-size: 1.2rem; }
 }

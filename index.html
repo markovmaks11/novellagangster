@@ -8,33 +8,53 @@
 </head>
 <body>
 <div class="cover">
+    <!-- Твоя обложка на весь экран -->
+    <div class="cover-bg"></div>
+    
+    <!-- Затемнение для читаемости текста -->
+    <div class="cover-overlay"></div>
+    
+    <!-- Декоративные элементы -->
     <div class="cyber-grid"></div>
-    <div class="skyline"></div>
     <div class="rain"></div>
-    <div class="gangster-shadow"></div>
-
+    
+    <!-- Кнопка настроек -->
     <div class="settings-btn" id="settingsBtn">
         <div class="settings-icon">⚙️</div>
     </div>
 
     <div class="title-block">
-        <div class="main-title">НОВЕНЬКИЙ</div>
-        <div class="sub">ИСТОРИЯ ГАНГСТЕРА</div>
+    <div class="main-title">
+        <div class="title-3d">
+            <span class="title-char" data-char="Н">Н</span>
+            <span class="title-char" data-char="О">О</span>
+            <span class="title-char" data-char="В">В</span>
+            <span class="title-char" data-char="Е">Е</span>
+            <span class="title-char" data-char="Н">Н</span>
+            <span class="title-char" data-char="Ь">Ь</span>
+            <span class="title-char" data-char="К">К</span>
+            <span class="title-char" data-char="И">И</span>
+            <span class="title-char" data-char="Й">Й</span>
+        </div>
+        <div class="title-sub">HISTORY OF A GANGSTER</div>
+    </div>
 
-        <div class="start-btn" id="startGameBtn">
-            <div class="cylinder">
-                <div class="chamber-hole"></div>
-                <div class="trigger"></div>
-            </div>
-            <div class="btn-text">▶ НАЧАТЬ</div>
+    <div class="start-btn" id="startGameBtn">
+        <div class="cylinder">
+            <div class="chamber-hole"></div>
+            <div class="trigger"></div>
         </div>
-        
-        <div class="episodes-btn" id="episodesBtn">
-            <div class="episodes-btn-text">📜 СПИСОК СЕРИЙ</div>
-        </div>
+        <div class="btn-text">▶ НАЧАТЬ</div>
+        <div class="btn-pulse"></div>
+    </div>
+    
+    <div class="episodes-btn" id="episodesBtn">
+        <div class="episodes-btn-text">📜 СПИСОК СЕРИЙ</div>
     </div>
 </div>
 
+   
+<!-- Панель списка серий -->
 <div class="episodes-panel" id="episodesPanel">
     <div class="episodes-header">
         <span class="episodes-title">⚡ ВЫБЕРИ СЕРИЮ ⚡</span>
@@ -43,6 +63,7 @@
     <div class="episodes-list" id="episodesList"></div>
 </div>
 
+<!-- Панель настроек -->
 <div class="settings-panel" id="settingsPanel">
     <div class="settings-header">
         <span class="settings-title">⚙️ НАСТРОЙКИ</span>
